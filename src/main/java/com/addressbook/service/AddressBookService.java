@@ -48,5 +48,10 @@ public class AddressBookService {
     }
 
 
+    //UC-5
+    public List<Contact> addMultipleContacts(List<Contact> contacts) {
+        return repository.saveAll(contacts);
+    }
+
 }
 

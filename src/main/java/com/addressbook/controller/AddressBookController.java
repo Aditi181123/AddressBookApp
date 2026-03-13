@@ -43,5 +43,10 @@ public class AddressBookController {
 
         service.deleteContact(id);
     }
+    
+    @PostMapping("/add/bulk")
+    public List<Contact> addMultipleContacts(@RequestBody List<Contact> contacts) {
+        return service.addMultipleContacts(contacts);
+    }
 
 }

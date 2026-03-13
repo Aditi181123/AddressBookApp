@@ -11,15 +11,16 @@ public class AddressBookService {
 
     @Autowired
     private ContactRepository repository;
+    
     //UC-2
     public Contact addContact(Contact contact) {
         return repository.save(contact);
     }
     
-
     public List<Contact> getContacts() {
         return repository.findAll();
     }
+    
      //UC-3
     public Contact editContact(Integer id, Contact updatedContact) {
 
@@ -40,6 +41,12 @@ public class AddressBookService {
 
         return null;
     }
+    
+    //UC-4
+    public void deleteContact(Integer id) {
+        repository.deleteById(id);
+    }
+
 
 }
 

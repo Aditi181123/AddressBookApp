@@ -37,4 +37,11 @@ public class AddressBookController {
 
         return service.editContact(id, contact);
     }
+
+    @DeleteMapping("/delete/{id}")
+    public void deleteContact(@PathVariable Integer id) {
+
+        service.deleteContact(id);
+    }
+
 }

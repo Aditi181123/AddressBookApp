@@ -16,5 +16,30 @@ public class AddressBookService {
         return repository.save(contact);
     }
     
+
+    public List<Contact> getContacts() {
+        return repository.findAll();
+    }
+     //UC-3
+    public Contact editContact(Integer id, Contact updatedContact) {
+
+        Contact contact = repository.findById(id).orElse(null);
+
+        if(contact != null) {
+            contact.setFirstName(updatedContact.getFirstName());
+            contact.setLastName(updatedContact.getLastName());
+            contact.setAddress(updatedContact.getAddress());
+            contact.setCity(updatedContact.getCity());
+            contact.setState(updatedContact.getState());
+            contact.setZip(updatedContact.getZip());
+            contact.setPhone(updatedContact.getPhone());
+            contact.setEmail(updatedContact.getEmail());
+
+            return repository.save(contact);
+        }
+
+        return null;
+    }
+
 }
 

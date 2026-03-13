@@ -30,22 +30,11 @@ public class AddressBookController {
     public List<Contact> getContacts() {
         return service.getContacts();
     }
-
+    
     @PutMapping("/edit/{id}")
     public Contact editContact(@PathVariable Integer id,
                                @RequestBody Contact contact) {
 
         return service.editContact(id, contact);
-    }
-
-    @DeleteMapping("/delete/{id}")
-    public void deleteContact(@PathVariable Integer id) {
-
-        service.deleteContact(id);
-    }
-    
-    @PostMapping("/add/bulk")
-    public List<Contact> addMultipleContacts(@RequestBody List<Contact> contacts) {
-        return service.addMultipleContacts(contacts);
     }
 }
